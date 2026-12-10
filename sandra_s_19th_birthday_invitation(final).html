@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Sandra's 19th Birthday Party — You're Invited!</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts matching the vintage calligraphic & handwritten aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,800;1,700;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-espresso: #1E0607;
+      --bg-burgundy-deep: #29080A;
+      --env-dark: #4E0912;
+      --env-mid: #680E1A;
+      --env-light: #7D1322;
+      --gold-light: #F3D97E;
+      --gold-mid: #D4AF37;
+      --gold-dark: #9C7818;
+      --paper-cream: #F7F3EE;
+      --ink-black: #141212;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-espresso);
+      background-image: 
+        radial-gradient(circle at 20% 25%, rgba(110, 16, 28, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(92, 12, 22, 0.3) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, #240709 0%, #160405 100%);
+      color: #F7F3EE;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom Typography Classes */
+    .font-calligraphy {
+      font-family: 'Alex Brush', cursive;
+    }
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+    .font-serif-hero {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Ambient floating sparkle particles */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8DC 0%, #D4AF37 55%, transparent 100%);
+      animation: twinkleFloat var(--dur, 5s) ease-in-out infinite;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    @keyframes twinkleFloat {
+      0%, 100% {
+        opacity: 0.12;
+        transform: translateY(0px) scale(0.8);
+      }
+      50% {
+        opacity: 0.75;
+        transform: translateY(-14px) scale(1.25);
+      }
+    }
+
+    /* Disco Ball Gentle Float & Spin */
+    @keyframes discoFloatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(-4deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(4deg);
+      }
+    }
+
+    @keyframes discoFloatReverse {
+      0%, 100% {
+        transform: translateY(0px) rotate(5deg);
+      }
+      50% {
+        transform: translateY(9px) rotate(-4deg);
+      }
+    }
+
+    .disco-float-1 {
+      animation: discoFloatSlow 6s ease-in-out infinite;
+    }
+    .disco-float-2 {
+      animation: discoFloatReverse 7.2s ease-in-out infinite;
+    }
+
+    /* Glitter Ribbon Shimmer */
+    .glitter-ribbon {
+      background: linear-gradient(110deg, #9b9ea3 0%, #e6e8ec 25%, #ffffff 42%, #a5a8ad 60%, #e2e4e8 80%, #8d9096 100%);
+      background-size: 200% 100%;
+      animation: ribbonShimmer 4s linear infinite;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255,255,255,0.8);
+    }
+
+    @keyframes ribbonShimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    /* Multi-Stage Motion Choreography */
+    .motion-stagger {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.82s cubic-bezier(0.34, 1.38, 0.64, 1);
+      will-change: opacity, transform;
+    }
+
+    .motion-stagger.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes sealPopSpring {
+      0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      38% {
+        transform: translate(-50%, -78%) scale(1.22) rotate(-14deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -145%) scale(0.62) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .wax-seal-trigger.seal-breaking {
+      animation: sealPopSpring 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes discoFacetFlash {
+      0%, 100% { filter: brightness(1) drop-shadow(0 12px 20px rgba(0,0,0,0.85)); }
+      50% { filter: brightness(1.24) drop-shadow(0 0 18px rgba(255,255,255,0.35)); }
+    }
+
+    .disco-shimmer-pulse {
+      animation: discoFacetFlash 3.6s ease-in-out infinite;
+    }
+
+    /* 3D Envelope Construction */
+    .envelope-stage {
+      perspective: 1400px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 430px);
+      height: min(62vw, 290px);
+      transform: rotate(-3.5deg);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .envelope-wrapper:hover {
+      transform: rotate(-2deg) scale(1.02);
+    }
+
+    .envelope-wrapper.opened {
+      transform: rotate(0deg) translateY(30px);
+      cursor: default;
+    }
+
+    /* Clean Envelope Fade & Dissolve Out */
+    .envelope-fade-out {
+      opacity: 0 !important;
+      transform: scale(0.92) translateY(-18px);
+      filter: blur(5px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.55s ease;
+      pointer-events: none;
+    }
+
+    /* Velvety Paper Texture Overlay */
+    .velvet-texture {
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 0);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    /* Envelope Back Base */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #520913 0%, #3E060E 100%);
+      border-radius: 6px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 190, 200, 0.08);
+      z-index: 1;
+    }
+
+    /* Mini Card Peek inside Envelope */
+    .envelope-card-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 10%;
+      bottom: 8%;
+      background: var(--paper-cream);
+      border-radius: 6px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 22px;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.3);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+    }
+
+    .envelope-wrapper.opened .envelope-card-peek {
+      transform: translateY(-135px);
+    }
+
+    /* Envelope Left & Right & Bottom Pocket Flaps */
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(135deg, #6B0F1C 0%, #530913 100%);
+      clip-path: polygon(0 0, 53% 52%, 0 100%);
+      border-radius: 6px 0 0 6px;
+      filter: drop-shadow(3px 0 5px rgba(0, 0, 0, 0.38));
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(225deg, #6E101D 0%, #520913 100%);
+      clip-path: polygon(100% 0, 47% 52%, 100% 100%);
+      border-radius: 0 6px 6px 0;
+      filter: drop-shadow(-3px 0 5px rgba(0, 0, 0, 0.38));
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(180deg, #74111F 0%, #590B15 100%);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-radius: 0 0 6px 6px;
+      filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Envelope Top Triangular Flap */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 62%;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.82s cubic-bezier(0.34, 1.42, 0.64, 1) 0.18s, z-index 0.1s linear 0.44s, filter 0.6s ease 0.18s;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.52));
+    }
+
+    .envelope-top-flap-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #781220 0%, #5B0C16 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .envelope-wrapper.opened .envelope-top-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+      filter: drop-shadow(0 -3px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Wax Seal Button */
+    .wax-seal-trigger {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+    }
+
+    .envelope-wrapper:hover .wax-seal-trigger {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .envelope-wrapper.opened .wax-seal-trigger {
+      transform: translate(-50%, -95%) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.38); opacity: 0; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .seal-pulse-ring {
+      animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Cream Textured Cardstock Paper */
+    .cream-cardstock {
+      background-color: #F7F3EE;
+      background-image:
+        radial-gradient(rgba(130, 110, 90, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(90, 75, 60, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, #FAF7F2 0%, #F4EFE8 50%, #EFE9DF 100%);
+      background-size: 22px 22px, 13px 13px, 100% 100%;
+      background-position: 0 0, 6px 6px, 0 0;
+      color: var(--ink-black);
+      box-shadow: 
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(212, 175, 55, 0.25),
+        inset 0 0 40px rgba(215, 200, 180, 0.35);
+    }
+
+    /* Card Entrance Reveal: Smooth Pop-Up with Fade */
+    @keyframes cardPopUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(70px) scale(0.84);
+      }
+      45% {
+        opacity: 0.72;
+      }
+      60% {
+        opacity: 0.94;
+        transform: translateY(-10px) scale(1.025);
+      }
+      82% {
+        opacity: 1;
+        transform: translateY(3px) scale(0.995);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes paperFadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .card-reveal-active {
+      opacity: 0;
+      transform-origin: center center;
+      animation:
+        cardPopUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        paperFadeIn 0.85s ease-out forwards;
+      will-change: opacity, transform;
+    }
+
+    /* Staggered Text & Section Reveal While Envelope Fades Out */
+    @keyframes textLineReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-stagger {
+      opacity: 0;
+    }
+
+    .card-reveal-active .reveal-stagger {
+      animation: textLineReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--stagger-delay, 0ms) + 260ms);
+    }
+
+    /* Subtle Vinyl Spin */
+    @keyframes vinylSlowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: vinylSlowSpin 28s linear infinite;
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-stagger,
+      .motion-stagger.is-visible,
+      .card-reveal-active,
+      .wax-seal-trigger.seal-breaking,
+      .disco-shimmer-pulse,
+      .vinyl-spin {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1A0506;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #680E1A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-center justify-center selection:bg-[#680E1A] selection:text-[#F7F3EE]">
+
+  <!-- Ambient Sparkle Particles Container -->
+  <div id="sparkle-container" aria-hidden="true"></div>
+
+  <!-- Celebratory Confetti Burst Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- =========================================================
+       VIEW 1: CLOSED ENVELOPE INITIAL LANDING SCREEN
+  ========================================================== -->
+  <main id="envelope-view" class="relative z-10 w-full min-h-screen flex flex-col items-center justify-center px-4 py-8 overflow-hidden transition-opacity duration-500">
+    
+    <!-- Top Right Floating Mirrored Disco Ball -->
+    <div class="pointer-events-none fixed top-6 right-[-18px] sm:top-10 sm:right-8 md:right-16 z-20 disco-float-1 disco-shimmer-pulse" aria-hidden="true">
+      <svg class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]" viewBox="0 0 120 120">
+        <defs>
+          <radialGradient id="discoGrad1" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="30%" stop-color="#D4D6DA"/>
+            <stop offset="68%" stop-color="#6E7178"/>
+            <stop offset="100%" stop-color="#1E2024"/>
+          </radialGradient>
+          <clipPath id="discoClip1">
+            <circle cx="60" cy="60" r="54"/>
+          </clipPath>
+        </defs>
+        <circle cx="60" cy="60" r="54" fill="url(#discoGrad1)"/>
+        <g clip-path="url(#discoClip1)" opacity="0.85">
+          <g stroke="#18191C" stroke-width="1.1" fill="none">
+            <ellipse cx="60" cy="60" rx="54" ry="10"/>
+            <ellipse cx="60" cy="60" rx="54" ry="23"/>
+            <ellipse cx="60" cy="60" rx="54" ry="36"/>
+            <ellipse cx="60" cy="60" rx="54" ry="47"/>
+            <ellipse cx="60" cy="60" rx="11" ry="54"/>
+            <ellipse cx="60" cy="60" rx="24" ry="54"/>
+            <ellipse cx="60" cy="60" rx="37" ry="54"/>
+            <ellipse cx="60" cy="60" rx="48" ry="54"/>
+            <line x1="60" y1="6" x2="60" y2="114"/>
+            <line x1="6" y1="60" x2="114" y2="60"/>
+          </g>
+          <rect x="34" y="28" width="9" height="8" rx="1" fill="#FFFFFF" opacity="0.9"/>
+          <rect x="45" y="37" width="10" height="8" rx="1" fill="#FFFFFF" opacity="0.85"/>
+          <rect x="26" y="46" width="8" height="9" rx="1" fill="#F3F4F6" opacity="0.75"/>
+          <rect x="56" y="22" width="9" height="7" rx="1" fill="#FFFFFF" opacity="0.8"/>
+          <rect x="68" y="48" width="9" height="9" rx="1" fill="#E5E7EB" opacity="0.6"/>
+          <rect x="42" y="65" width="9" height="8" rx="1" fill="#FFFFFF" opacity="0.65"/>
+          <rect x="78" y="68" width="8" height="8" rx="1" fill="#111827" opacity="0.5"/>
+          <rect x="25" y="72" width="9" height="8" rx="1" fill="#111827" opacity="0.45"/>
+        </g>
+        <path d="M38 26 L40 31 L45 33 L40 35 L38 40 L36 35 L31 33 L36 31 Z" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M84 44 L85 47 L88 48 L85 49 L84 52 L83 49 L80 48 L83 47 Z" fill="#FFFFFF" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <!-- Bottom Left Disco Balls + Glitter Ribbon Accent -->
+    <div class="pointer-events-none fixed bottom-4 left-2 sm:bottom-8 sm:left-10 md:left-16 z-20 flex items-end" aria-hidden="true">
+      <div class="glitter-ribbon w-44 sm:w-56 h-7 sm:h-8 rounded-sm transform rotate-[6deg] translate-x-10 -translate-y-2 opacity-95"></div>
+      <svg class="w-20 h-20 sm:w-24 sm:h-24 -ml-44 mb-4 disco-float-2 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="url(#discoGrad1)"/>
+        <g clip-path="url(#discoClip1)" stroke="#18191C" stroke-width="1.2" fill="none" opacity="0.85">
+          <ellipse cx="60" cy="60" rx="54" ry="14"/>
+          <ellipse cx="60" cy="60" rx="54" ry="32"/>
+          <ellipse cx="60" cy="60" rx="54" ry="46"/>
+          <ellipse cx="60" cy="60" rx="16" ry="54"/>
+          <ellipse cx="60" cy="60" rx="35" ry="54"/>
+          <line x1="60" y1="6" x2="60" y2="114"/>
+          <line x1="6" y1="60" x2="114" y2="60"/>
+          <rect x="36" y="32" width="10" height="9" fill="#FFFFFF" stroke="none" opacity="0.9"/>
+          <rect x="52" y="44" width="10" height="9" fill="#FFFFFF" stroke="none" opacity="0.75"/>
+        </g>
+      </svg>
+      <svg class="w-20 h-20 sm:w-24 sm:h-24 -ml-10 -mb-1 disco-float-1 drop-shadow-[0_12px_22px_rgba(0,0,0,0.9)]" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="url(#discoGrad1)"/>
+        <g clip-path="url(#discoClip1)" stroke="#18191C" stroke-width="1.2" fill="none" opacity="0.88">
+          <ellipse cx="60" cy="60" rx="54" ry="14"/>
+          <ellipse cx="60" cy="60" rx="54" ry="32"/>
+          <ellipse cx="60" cy="60" rx="54" ry="46"/>
+          <ellipse cx="60" cy="60" rx="16" ry="54"/>
+          <ellipse cx="60" cy="60" rx="35" ry="54"/>
+          <line x1="60" y1="6" x2="60" y2="114"/>
+          <line x1="6" y1="60" x2="114" y2="60"/>
+          <rect x="34" y="29" width="10" height="9" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+          <rect x="48" y="42" width="9" height="8" fill="#FFFFFF" stroke="none" opacity="0.8"/>
+          <rect x="65" y="55" width="9" height="8" fill="#111827" stroke="none" opacity="0.45"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Tilted Calligraphic Header Above Envelope -->
+    <div class="relative z-20 mb-5 sm:mb-7 transform -rotate-[3.5deg] text-center px-2">
+      <h1 class="font-handwritten font-bold text-4xl sm:text-5xl md:text-6xl text-[#F7F3EE] tracking-wide drop-shadow-[0_4px_14px_rgba(0,0,0,0.85)]">
+        You've been invited!!
+      </h1>
+    </div>
+
+    <!-- Interactive 3D Burgundy Envelope -->
+    <div class="envelope-stage relative z-20 flex flex-col items-center">
+      <div id="envelope-box" role="button" tabindex="0" aria-label="Open Sandra's 19th birthday party invitation envelope" class="envelope-wrapper">
+        
+        <!-- Envelope Interior Back -->
+        <div class="envelope-back velvet-texture"></div>
+
+        <!-- Cream Invitation Card Peek Inside -->
+        <div class="envelope-card-peek">
+          <span class="font-handwritten text-neutral-700 text-lg sm:text-xl">you are invited to</span>
+          <span class="font-calligraphy text-neutral-900 text-4xl sm:text-5xl -mt-1">Sandra's</span>
+          <span class="font-handwritten text-neutral-700 text-base sm:text-lg">19th birthday party</span>
+        </div>
+
+        <!-- Envelope Side & Bottom Flaps -->
+        <div class="envelope-pocket-left velvet-texture"></div>
+        <div class="envelope-pocket-right velvet-texture"></div>
+        <div class="envelope-pocket-bottom velvet-texture"></div>
+
+        <!-- Envelope Top Flap -->
+        <div class="envelope-top-flap">
+          <div class="envelope-top-flap-inner velvet-texture"></div>
+        </div>
+
+        <!-- Gold Heart Wax Seal Centerpiece -->
+        <div class="wax-seal-trigger">
+          <div class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
+            <span class="seal-pulse-ring absolute inset-1 rounded-full border-2 border-[#E7C664]/70"></span>
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <defs>
+                <radialGradient id="waxGold" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#F8E396"/>
+                  <stop offset="35%" stop-color="#D7B14A"/>
+                  <stop offset="75%" stop-color="#A88224"/>
+                  <stop offset="100%" stop-color="#76570E"/>
+                </radialGradient>
+                <linearGradient id="waxRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF0B3"/>
+                  <stop offset="50%" stop-color="#C69D32"/>
+                  <stop offset="100%" stop-color="#6B4D0A"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 7 C74 6, 87 13, 97 23 C107 33, 114 46, 112 61 C111 75, 105 89, 95 99 C85 109, 71 114, 57 113 C42 112, 27 107, 18 96 C9 85, 6 70, 8 55 C10 40, 16 25, 27 16 C37 8, 48 8, 60 7 Z" fill="url(#waxGold)"/>
+              <circle cx="60" cy="60" r="41" fill="none" stroke="url(#waxRim)" stroke-width="5.5" opacity="0.9"/>
+              <circle cx="60" cy="60" r="37" fill="rgba(120, 86, 14, 0.25)"/>
+              <path d="M60 46 C54 35, 39 36, 40 50 C41 63, 55 74, 60 81 C65 74, 79 63, 80 50 C81 36, 66 35, 60 46 Z" fill="none" stroke="#5A3E06" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 47 C54 36, 40 37, 41 50 C42 62, 55 73, 60 80 C65 73, 78 62, 79 50 C80 37, 66 36, 60 47 Z" fill="none" stroke="#FCE89C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Below Envelope -->
+      <button id="open-btn-prompt" type="button" class="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3A070D]/80 hover:bg-[#520B14] border border-[#D4AF37]/40 text-[#F7F3EE] text-sm tracking-wider uppercase font-medium shadow-lg transition-all duration-300 hover:scale-105">
+        <span class="w-2 h-2 rounded-full bg-[#E5C158] animate-ping"></span>
+        <span>Tap the seal to open</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: OPENED INVITATION CARD, GOOGLE MAPS & RSVP
+  ========================================================== -->
+  <section id="invitation-view" class="hidden relative z-20 w-full max-w-[500px] mx-auto px-3 sm:px-5 pt-12 pb-16">
+    
+    <!-- Top Utility Bar -->
+    <div class="flex items-center justify-between mb-6 px-1">
+      <button id="replay-envelope-btn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#E5C158] hover:text-white bg-[#2B070B]/90 border border-[#D4AF37]/30 px-3.5 py-2 rounded-full shadow-md transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        <span>Close Envelope</span>
+      </button>
+
+      <a href="#rsvp-section" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#1E0607] bg-gradient-to-r from-[#E6C567] to-[#CFA333] hover:brightness-105 px-4 py-2 rounded-full shadow-md transition">
+        <span>Jump to RSVP</span>
+        <span>↓</span>
+      </a>
+    </div>
+
+    <!-- =======================================================
+         THE VINTAGE CREAM INVITATION CARD
+    ======================================================== -->
+    <article id="invitation-card" class="cream-cardstock relative rounded-xl pt-12 pb-10 px-5 sm:px-9 overflow-visible">
+      
+      <!-- Top-Center Gold Heart Wax Seal -->
+      <div class="absolute -top-9 left-1/2 -translate-x-1/2 w-20 h-20 sm:w-22 sm:h-22 z-30 drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <path d="M60 7 C74 6, 87 13, 97 23 C107 33, 114 46, 112 61 C111 75, 105 89, 95 99 C85 109, 71 114, 57 113 C42 112, 27 107, 18 96 C9 85, 6 70, 8 55 C10 40, 16 25, 27 16 C37 8, 48 8, 60 7 Z" fill="url(#waxGold)"/>
+          <circle cx="60" cy="60" r="41" fill="none" stroke="url(#waxRim)" stroke-width="5.5" opacity="0.9"/>
+          <circle cx="60" cy="60" r="37" fill="rgba(120, 86, 14, 0.25)"/>
+          <path d="M60 46 C54 35, 39 36, 40 50 C41 63, 55 74, 60 81 C65 74, 79 63, 80 50 C81 36, 66 35, 60 46 Z" fill="none" stroke="#5A3E06" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 47 C54 36, 40 37, 41 50 C42 62, 55 73, 60 80 C65 73, 78 62, 79 50 C80 37, 66 36, 60 47 Z" fill="none" stroke="#FCE89C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <!-- Inner Clipped Container for Peeking Vinyl Records -->
+      <div class="relative overflow-hidden rounded-lg -mx-5 sm:-mx-9 px-5 sm:px-9">
+        
+        <!-- Left Peeking Vintage Vinyl Record -->
+        <div id="vinyl-left-parallax" class="pointer-events-none absolute -left-20 sm:-left-24 top-[250px] w-40 h-40 sm:w-48 sm:h-48 opacity-95 z-0 transition-transform duration-150 ease-out" aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="w-full h-full vinyl-spin drop-shadow-[4px_8px_14px_rgba(0,0,0,0.4)]">
+            <circle cx="100" cy="100" r="98" fill="#121212"/>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#2B2B2B" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="#222222" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="76" fill="none" stroke="#2E2E2E" stroke-width="1"/>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="#1E1E1E" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="59" fill="none" stroke="#2C2C2C" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#242424" stroke-width="1.2"/>
+            <path d="M100 100 L165 25 A98 98 0 0 1 192 72 Z" fill="rgba(255,255,255,0.09)"/>
+            <path d="M100 100 L35 175 A98 98 0 0 1 8 128 Z" fill="rgba(255,255,255,0.09)"/>
+            <circle cx="100" cy="100" r="34" fill="#EFECE6" stroke="#D1CCC2" stroke-width="2"/>
+            <circle cx="100" cy="100" r="28" fill="none" stroke="#C5BEB2" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <circle cx="100" cy="100" r="5" fill="#F7F3EE" stroke="#9E988E" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <!-- Right Peeking Vintage Vinyl Record -->
+        <div id="vinyl-right-parallax" class="pointer-events-none absolute -right-20 sm:-right-24 top-[145px] w-44 h-44 sm:w-52 sm:h-52 opacity-95 z-0 transition-transform duration-150 ease-out" aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="w-full h-full vinyl-spin drop-shadow-[-4px_8px_14px_rgba(0,0,0,0.4)]" style="animation-direction: reverse;">
+            <circle cx="100" cy="100" r="98" fill="#121212"/>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#2B2B2B" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="#222222" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="76" fill="none" stroke="#2E2E2E" stroke-width="1"/>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="#1E1E1E" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="59" fill="none" stroke="#2C2C2C" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="50" fill="none" stroke="#242424" stroke-width="1.2"/>
+            <path d="M100 100 L165 25 A98 98 0 0 1 192 72 Z" fill="rgba(255,255,255,0.09)"/>
+            <path d="M100 100 L35 175 A98 98 0 0 1 8 128 Z" fill="rgba(255,255,255,0.09)"/>
+            <circle cx="100" cy="100" r="34" fill="#EFECE6" stroke="#D1CCC2" stroke-width="2"/>
+            <circle cx="100" cy="100" r="28" fill="none" stroke="#C5BEB2" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <circle cx="100" cy="100" r="5" fill="#F7F3EE" stroke="#9E988E" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <!-- Card Main Content -->
+        <div class="relative z-10 text-center">
+          
+          <p class="reveal-stagger font-handwritten text-2xl sm:text-3xl text-[#1A1818] tracking-wide mb-1" style="--stagger-delay: 80ms;">
+            you are invited to
+          </p>
+
+          <h2 class="reveal-stagger font-calligraphy text-7xl sm:text-8xl text-[#111111] leading-[0.95] my-1 select-none" style="--stagger-delay: 170ms;">
+            Sandra's
+          </h2>
+
+          <p class="reveal-stagger font-handwritten text-2xl sm:text-3xl text-[#1A1818] mt-1 mb-3" style="--stagger-delay: 260ms;">
+            19th birthday party
+          </p>
+
+          <div class="reveal-stagger my-3 sm:my-4 flex items-center justify-center" style="--stagger-delay: 340ms;">
+            <span class="font-serif-hero italic font-black text-7xl sm:text-8xl text-[#111111] tracking-tighter leading-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.08)]">
+              19
+            </span>
+          </div>
+
+          <blockquote class="reveal-stagger font-handwritten text-2xl sm:text-[28px] leading-snug text-[#161414] max-w-xs sm:max-w-sm mx-auto mt-4 mb-6" style="--stagger-delay: 420ms;">
+            Let's celebrate, make memories<br/>
+            and day to remember
+          </blockquote>
+
+          <!-- Divider Line -->
+          <div class="reveal-stagger flex items-center justify-center gap-3 my-5" style="--stagger-delay: 480ms;">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#8C6D2E]/50 to-[#8C6D2E]"></span>
+            <span class="text-[#8C6D2E] text-sm">✦</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#8C6D2E]/50 to-[#8C6D2E]"></span>
+          </div>
+
+          <!-- ===================================================
+               DATE & LOCATION DETAILS (Juke, Heliopolis)
+          ==================================================== -->
+          <div class="reveal-stagger space-y-4 text-center my-5" style="--stagger-delay: 540ms;">
+            
+            <!-- Date Row -->
+            <div class="motion-stagger bg-white/65 border border-[#D8CEBE] rounded-xl p-4 shadow-sm">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#680E1A] mb-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>Save The Date</span>
+              </div>
+              <p class="font-handwritten font-bold text-3xl sm:text-4xl text-[#111111]">
+                Date: 24 Thursday
+              </p>
+              <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                Thursday, December 24 • Evening Celebration
+              </p>
+              <button id="add-calendar-btn" type="button" class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#680E1A] hover:text-white hover:bg-[#680E1A] border border-[#680E1A]/40 px-3.5 py-1.5 rounded-full transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Add to Calendar (.ics)</span>
+              </button>
+            </div>
+
+            <!-- Location & Google Maps Card -->
+            <div class="motion-stagger bg-white/75 border border-[#D8CEBE] rounded-xl p-4 shadow-sm">
+              <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold text-[#680E1A] mb-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Venue Location</span>
+              </div>
+              <h3 class="font-serif-hero font-bold text-xl sm:text-2xl text-[#111111]">
+                Juke, Heliopolis
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-600 mb-2">
+                100 El Hegaz St, Heliopolis, Cairo
+              </p>
+
+              <!-- Minimum Charge Notice Badge -->
+              <div class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1 rounded-full bg-[#680E1A]/10 border border-[#680E1A]/25 text-[#680E1A] text-xs sm:text-sm font-semibold mb-3">
+                <span>✦</span>
+                <span>Minimum Charge: 250++</span>
+              </div>
+
+              <!-- Embedded Interactive Google Maps Frame -->
+              <div class="relative w-full h-48 sm:h-52 rounded-lg overflow-hidden border-2 border-[#680E1A]/30 shadow-inner bg-neutral-200">
+                <iframe 
+                  title="Juke Heliopolis Google Map Location"
+                  src="https://maps.google.com/maps?q=Juke+Heliopolis+Cairo&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+
+              <!-- Open in Google Maps Link + Address Directions Bar -->
+              <div class="mt-3 flex flex-col gap-2">
+                <a 
+                  href="https://www.google.com/maps/search/?api=1&query=Juke+Heliopolis+Cairo" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-1.5 bg-[#680E1A] hover:bg-[#520913] text-[#F7F3EE] text-xs sm:text-sm font-semibold py-2.5 px-4 rounded-lg shadow transition">
+                  <span>Open in Google Maps</span>
+                  <span>↗</span>
+                </a>
+                <div class="w-full inline-flex items-center justify-center gap-2 bg-[#1E0607] text-[#F7F3EE] text-xs sm:text-sm font-medium py-2 px-4 rounded-lg shadow">
+                  <svg class="w-4 h-4 text-[#E5C158] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                  </svg>
+                  <span>Juke • 100 El Hegaz St, Heliopolis, Cairo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closing Handwritten Note -->
+          <div class="reveal-stagger my-6" style="--stagger-delay: 600ms;">
+            <p class="font-handwritten font-bold text-3xl sm:text-4xl text-[#141212] flex items-center justify-center gap-2">
+              <span class="text-[#680E1A] text-2xl">♡</span>
+              <span>You really need to come!</span>
+              <span class="text-[#680E1A] text-2xl">♡</span>
+            </p>
+          </div>
+
+          <!-- Divider Before RSVP -->
+          <div class="reveal-stagger flex items-center justify-center gap-3 my-6" style="--stagger-delay: 640ms;">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#680E1A]/40 to-[#680E1A]"></span>
+            <span class="font-serif-hero italic font-bold text-xs uppercase tracking-[0.2em] text-[#680E1A]">RSVP</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#680E1A]/40 to-[#680E1A]"></span>
+          </div>
+
+          <!-- ===================================================
+               RSVP FORM SECTION (Sent Directly to Sandra's Google Sheet)
+          ==================================================== -->
+          <div id="rsvp-section" class="reveal-stagger text-left bg-white/80 border border-[#D5C9B6] rounded-xl p-5 sm:p-6 shadow-sm" style="--stagger-delay: 680ms;">
+            <div class="text-center mb-4">
+              <h3 class="font-serif-hero font-bold text-2xl text-[#111111]">Confirm Your Spot</h3>
+              <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">
+                Let Sandra know you're coming so we can save your seat!
+              </p>
+            </div>
+
+            <!-- RSVP Form -->
+            <form id="rsvp-form" class="space-y-4">
+              
+              <!-- Full Name -->
+              <div>
+                <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-1">
+                  Your Full Name <span class="text-[#680E1A]">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="guest-name" 
+                  name="name" 
+                  required 
+                  placeholder="e.g., Maya Hassan"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F5] border border-[#CFC3B0] text-neutral-900 text-sm focus:outline-none focus:border-[#680E1A] focus:ring-2 focus:ring-[#680E1A]/15 transition"
+                />
+              </div>
+
+              <!-- Attendance Choice Pills -->
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-1.5">
+                  Will you be attending? <span class="text-[#680E1A]">*</span>
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="attending" value="Yes, I'll be there!" checked class="peer sr-only" />
+                    <div class="text-center py-2.5 px-3 rounded-lg border border-[#CFC3B0] bg-[#FAF8F5] text-neutral-800 text-xs sm:text-sm font-medium peer-checked:bg-[#680E1A] peer-checked:text-white peer-checked:border-[#680E1A] shadow-xs transition">
+                      Yes, I'll be there! 🥂
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="attending" value="Sorry, can't make it" class="peer sr-only" />
+                    <div class="text-center py-2.5 px-3 rounded-lg border border-[#CFC3B0] bg-[#FAF8F5] text-neutral-800 text-xs sm:text-sm font-medium peer-checked:bg-neutral-800 peer-checked:text-white peer-checked:border-neutral-800 shadow-xs transition">
+                      Sorry, can't make it 💔
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Song Request / Note -->
+              <div>
+                <label for="guest-note" class="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-1">
+                  Song Request / Note for Sandra
+                </label>
+                <input 
+                  type="text" 
+                  id="guest-note" 
+                  name="note" 
+                  placeholder="Drop a track or birthday wish..."
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F5] border border-[#CFC3B0] text-neutral-900 text-sm focus:outline-none focus:border-[#680E1A] transition"
+                />
+              </div>
+
+              <!-- Submit Button -->
+              <button 
+                id="rsvp-submit-btn"
+                type="submit" 
+                class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#680E1A] via-[#530913] to-[#680E1A] hover:brightness-110 text-[#F7F3EE] font-semibold text-sm sm:text-base tracking-wide shadow-lg border border-[#D4AF37]/40 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+                <span>Send My RSVP</span>
+                <span class="text-[#E5C158]">✦</span>
+              </button>
+            </form>
+
+            <!-- Confirmation Message Card -->
+            <div id="rsvp-confirmation" class="hidden text-center py-4 space-y-3">
+              <div class="w-12 h-12 rounded-full bg-[#680E1A] text-[#F3D97E] mx-auto flex items-center justify-center text-2xl shadow-md">
+                ✓
+              </div>
+              <h4 class="font-serif-hero font-bold text-xl text-[#111111]">
+                You're on Sandra's Guest List!
+              </h4>
+              <p id="rsvp-summary-text" class="text-xs sm:text-sm text-neutral-700 leading-relaxed"></p>
+              <div id="sheet-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span>●</span>
+                <span>Sent to Sandra's Google Sheet</span>
+              </div>
+              <div class="pt-2">
+                <button id="submit-another-btn" type="button" class="text-xs text-[#680E1A] underline hover:text-black">
+                  Submit another response
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center text-xs text-[#C9B8BA]/75 space-y-1">
+      <p class="font-handwritten text-xl text-[#E5C158]">
+        Sandra's 19th • Juke, Heliopolis • Dec 24
+      </p>
+      <p class="text-[11px] text-[#C9B8BA]/60">
+        Connected directly to Sandra's RSVP Sheet
+      </p>
+    </footer>
+  </section>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-[#1E0607] border border-[#D4AF37] text-[#F7F3EE] text-xs font-medium shadow-2xl"></div>
+
+  <!-- =========================================================
+       INTERACTIVE ANIMATION & DIRECT GOOGLE SHEET WEBHOOK SCRIPT
+  ========================================================== -->
+  <script>
+    // Connected Sandra's Google Apps Script Web App URL
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxGXoqE9BSuCxcVBK2Qt6hC9Si97elMW6zDoyMNuR91DibYy8h_6NiK4FnpFzxVazQzlw/exec";
+
+    // DOM Elements
+    const envelopeView = document.getElementById("envelope-view");
+    const envelopeBox = document.getElementById("envelope-box");
+    const openBtnPrompt = document.getElementById("open-btn-prompt");
+    const invitationView = document.getElementById("invitation-view");
+    const invitationCard = document.getElementById("invitation-card");
+    const replayEnvelopeBtn = document.getElementById("replay-envelope-btn");
+    const rsvpForm = document.getElementById("rsvp-form");
+    const rsvpConfirmation = document.getElementById("rsvp-confirmation");
+    const rsvpSummaryText = document.getElementById("rsvp-summary-text");
+    const sheetSyncBadge = document.getElementById("sheet-sync-badge");
+    const submitAnotherBtn = document.getElementById("submit-another-btn");
+    const rsvpSubmitBtn = document.getElementById("rsvp-submit-btn");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    // Generate Ambient Floating Sparkle Particles
+    function initSparkles() {
+      const container = document.getElementById("sparkle-container");
+      const count = 26;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("div");
+        dot.className = "sparkle-particle";
+        const size = (Math.random() * 3.5 + 2).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+        dot.style.top = `${(Math.random() * 100).toFixed(1)}%`;
+        dot.style.setProperty("--dur", `${(Math.random() * 4 + 3.5).toFixed(1)}s`);
+        dot.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // Celebratory Gold & Crimson Confetti Burst
+    function triggerConfettiBurst() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#F3D97E", "#D4AF37", "#FFFFFF", "#8C1626", "#E5C158"];
+      const particles = Array.from({ length: 65 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -11 - 4,
+        size: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12,
+        alpha: 1
+      }));
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.rotation += p.vRot;
+          if (frame > 35) p.alpha -= 0.025;
+          if (p.alpha > 0) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        frame++;
+        if (active && frame < 110) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    let isOpening = false;
+    const waxSealEl = document.querySelector(".wax-seal-trigger");
+    const vinylLeftParallax = document.getElementById("vinyl-left-parallax");
+    const vinylRightParallax = document.getElementById("vinyl-right-parallax");
+    let revealObserver = null;
+
+    function setupStaggeredReveals() {
+      const staggerItems = Array.from(invitationCard.querySelectorAll(".motion-stagger"));
+      staggerItems.forEach((el, idx) => {
+        el.classList.remove("is-visible");
+        el.style.transitionDelay = `${Math.min(idx * 75, 480)}ms`;
+      });
+
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      staggerItems.forEach((el, idx) => {
+        if (idx < 5) {
+          setTimeout(() => el.classList.add("is-visible"), 180 + idx * 85);
+          revealObserver.unobserve(el);
+        } else {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
+    function updateVinylScrollParallax() {
+      if (invitationView.classList.contains("hidden")) return;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const offset = Math.min(Math.max(y * 0.08, -28), 36);
+      if (vinylLeftParallax) {
+        vinylLeftParallax.style.transform = `translateY(${offset}px)`;
+      }
+      if (vinylRightParallax) {
+        vinylRightParallax.style.transform = `translateY(${-offset * 0.85}px)`;
+      }
+    }
+
+    window.addEventListener("scroll", updateVinylScrollParallax, { passive: true });
+
+    function openEnvelopeSequence() {
+      if (isOpening) return;
+      isOpening = true;
+
+      if (waxSealEl) {
+        waxSealEl.classList.add("seal-breaking");
+      }
+      envelopeBox.classList.add("opened");
+      openBtnPrompt.style.opacity = "0";
+      triggerConfettiBurst();
+
+      setTimeout(() => {
+        envelopeView.classList.add("envelope-fade-out");
+        invitationView.classList.remove("hidden");
+        invitationCard.classList.remove("card-reveal-active");
+        void invitationCard.offsetWidth;
+        invitationCard.classList.add("card-reveal-active");
+        setupStaggeredReveals();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 360);
+
+      setTimeout(() => {
+        envelopeView.classList.add("hidden");
+        isOpening = false;
+      }, 940);
+    }
+
+    function closeEnvelopeSequence() {
+      invitationView.classList.add("hidden");
+      invitationCard.classList.remove("card-reveal-active");
+      envelopeView.classList.remove("hidden");
+      envelopeBox.classList.remove("opened");
+      if (waxSealEl) {
+        waxSealEl.classList.remove("seal-breaking");
+      }
+      void envelopeView.offsetWidth;
+      envelopeView.classList.remove("envelope-fade-out");
+      openBtnPrompt.style.opacity = "1";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    envelopeBox.addEventListener("click", openEnvelopeSequence);
+    envelopeBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelopeSequence();
+      }
+    });
+    openBtnPrompt.addEventListener("click", openEnvelopeSequence);
+    replayEnvelopeBtn.addEventListener("click", closeEnvelopeSequence);
+
+    // Download .ics Calendar Invite
+    document.getElementById("add-calendar-btn").addEventListener("click", () => {
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Sandra 19th Birthday//EN",
+        "BEGIN:VEVENT",
+        "DTSTART:20261224T190000",
+        "DTEND:20261224T235900",
+        "SUMMARY:Sandra's 19th Birthday Party",
+        "LOCATION:Juke, 100 El Hegaz St, Heliopolis, Cairo",
+        "DESCRIPTION:Let's celebrate, make memories and day to remember! You really need to come! (Minimum charge: 250++)",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Sandras-19th-Birthday.ics";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Calendar invite downloaded!");
+    });
+
+    // Send RSVP Directly to Sandra's Google Sheet via Apps Script Web App
+    rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(rsvpForm);
+      const payload = {
+        timestamp: new Date().toISOString(),
+        name: (formData.get("name") || "").toString().trim(),
+        attending: (formData.get("attending") || "Yes, I'll be there!").toString(),
+        note: (formData.get("note") || "").toString().trim()
+      };
+
+      if (!payload.name) return;
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.innerHTML = `<span>Sending to Google Sheet...</span>`;
+
+      let delivered = false;
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        delivered = true;
+      } catch (err) {
+        console.error("Google Sheet submission error:", err);
+      }
+
+      rsvpForm.classList.add("hidden");
+      rsvpConfirmation.classList.remove("hidden");
+      rsvpSummaryText.textContent = payload.attending.startsWith("Yes")
+        ? `Thank you, ${payload.name}! We can't wait to celebrate Sandra's 19th with you at Juke, Heliopolis.`
+        : `Thank you for letting us know, ${payload.name}. We'll miss you at the party!`;
+
+      sheetSyncBadge.innerHTML = delivered
+        ? `<span>●</span><span>Sent to Sandra's Google Sheet</span>`
+        : `<span>●</span><span>Could not reach webhook—please try again</span>`;
+
+      triggerConfettiBurst();
+      rsvpSubmitBtn.disabled = false;
+      rsvpSubmitBtn.innerHTML = `<span>Send My RSVP</span><span class="text-[#E5C158]">✦</span>`;
+    });
+
+    submitAnotherBtn.addEventListener("click", () => {
+      rsvpForm.reset();
+      rsvpConfirmation.classList.add("hidden");
+      rsvpForm.classList.remove("hidden");
+    });
+
+    initSparkles();
+  </script>
+</body>
+</html>
